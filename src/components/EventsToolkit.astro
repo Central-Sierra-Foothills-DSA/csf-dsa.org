@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 // The bottom of the events pages: subscribe, suggest an event, print the month,
 // and RSVP on Solidarity Tech, as one "your calendar, your way" section.
 import SectionHeading from './SectionHeading.astro';
@@ -39,7 +40,7 @@ const t = es
         <p class="mt-2 text-sm text-black-2 leading-relaxed">{t.printBody}</p>
         <p class="mt-auto pt-5 flex flex-wrap gap-2">
           {printMonths(now).map((m) => (
-            <a href={href(`/events/print/${m.key}/`)} hreflang={es ? 'en' : undefined} class="inline-flex items-center px-4 py-2.5 rounded-md bg-white ring-1 ring-black/15 hover:ring-red-dark hover:text-red-dark font-semibold text-sm transition-colors">{m.label}</a>
+            <a href={href(`/events/print/${m.key}/`)} hreflang={es ? 'en' : undefined} class="inline-flex items-center px-4 py-2.5 rounded-button bg-white ring-1 ring-black/15 hover:ring-red-dark hover:text-red-dark font-semibold text-sm transition-colors">{m.label}</a>
           ))}
         </p>
       </div>
@@ -47,7 +48,7 @@ const t = es
         <span class="w-11 h-11 rounded-full bg-white text-black flex items-center justify-center"><UiIcon name="check" /></span>
         <h3 class="mt-4 font-display font-extrabold text-xl">{t.rsvp}</h3>
         <p class="mt-2 text-sm text-white/75 leading-relaxed">{t.rsvpBody}</p>
-        <p class="mt-auto pt-5"><a href={site.links.fullCalendar} target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-black hover:bg-red-dark hover:text-white font-semibold rounded-md transition-colors">{t.open} ↗</a></p>
+        <p class="mt-auto pt-5"><a href={site.links.fullCalendar} target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-black hover:bg-red-dark hover:text-white font-semibold rounded-button transition-colors">{t.open} <Arrow external /></a></p>
       </div>
     </div>
   </div>

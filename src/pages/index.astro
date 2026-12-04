@@ -1,4 +1,5 @@
 ---
+import Arrow from '../components/Arrow.astro';
 import OrgSchema from '../components/OrgSchema.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -27,8 +28,8 @@ const nextMeeting = (keywords: string[]) => upcoming.find((e) => typeOf(e) === '
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
         <SectionHeading eyebrow="Coming up" title="Come to a meeting. Everyone is welcome." />
-        <a href={href('/events/')} class="shrink-0 inline-flex items-center gap-2 px-5 py-3 bg-black hover:bg-black-1 text-white font-semibold rounded-md transition-colors">
-          All {upcoming.length} upcoming events →
+        <a href={href('/events/')} class="shrink-0 inline-flex items-center gap-2 px-5 py-3 bg-black hover:bg-black-1 text-white font-semibold rounded-button transition-colors">
+          All {upcoming.length} upcoming events <Arrow />
         </a>
       </div>
       <div class="mt-10">
@@ -58,14 +59,14 @@ const nextMeeting = (keywords: string[]) => upcoming.find((e) => typeOf(e) === '
                   <p class="text-sm text-black-2 mt-0.5">{b.data.meets}</p>
                   {m && <p class="text-sm font-semibold text-red-dark mt-1">Next meeting: {formatShortDate(m.start)}</p>}
                 </div>
-                <span class="ml-auto self-center text-red-dark font-semibold" aria-hidden="true">→</span>
+                <Arrow class="ml-auto self-center text-red-dark font-semibold" />
               </li>
             );
           })}
         </ol>
       </div>
       <p class="mt-8">
-        <a href={href('/branches/')} class="font-semibold text-red-dark hover:text-red underline underline-offset-4 decoration-2">Not sure which is closest? Look up your town →</a>
+        <a href={href('/branches/')} class="font-semibold text-red-dark hover:text-red underline underline-offset-4 decoration-2">Not sure which is closest? Look up your town <Arrow /></a>
       </p>
     </div>
   </section>
@@ -74,7 +75,7 @@ const nextMeeting = (keywords: string[]) => upcoming.find((e) => typeOf(e) === '
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeading tone="dark" eyebrow="What we're doing" title="Our campaigns and endorsements." lede="The priorities our members voted to put our time and energy behind." />
       <div class="tray mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {campaigns.map((c) => <CampaignCard campaign={c} tone="dark" />)}
+        {campaigns.map((c) => <CampaignCard campaign={c} tone="dark" showIcon />)}
       </div>
     </div>
   </section>

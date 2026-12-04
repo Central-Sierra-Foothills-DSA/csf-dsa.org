@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 // "From the community": events run by other groups, from src/data/community-events.json.
 // Renders nothing until that file has an upcoming entry.
 import data from '../data/community-events.json';
@@ -25,7 +26,7 @@ const t = es
         <li class="rounded-lg bg-white ring-1 ring-black/10 p-4">
           <p class="text-sm font-semibold text-red-dark">{formatLongDate(e.start, lang)}, {formatTime(e.start, lang)}</p>
           <p class="mt-1 font-display font-bold leading-snug" lang="en">
-            {e.url ? <a href={e.url} target="_blank" rel="noopener" class="hover:text-red-dark hover:underline underline-offset-4">{e.title} ↗</a> : e.title}
+            {e.url ? <a href={e.url} target="_blank" rel="noopener" class="hover:text-red-dark hover:underline underline-offset-4">{e.title} <Arrow external /></a> : e.title}
           </p>
           <p class="mt-1 text-sm text-black-2">{t.by}: <span lang="en">{e.host}</span>{e.location && <> · <span lang="en">{e.location}</span></>}</p>
           {e.note && <p class="mt-2 text-sm" lang="en">{e.note}</p>}

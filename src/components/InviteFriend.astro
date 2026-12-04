@@ -40,7 +40,7 @@ const mail = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURICom
 const t = es
   ? { title: 'Invita a un amigo', body: 'La mayoría llega a su primera reunión porque alguien la invitó. Te dejamos el mensaje escrito.', text: 'Mensaje de texto', email: 'Correo', preview: 'El mensaje dice:' }
   : { title: 'Invite a friend', body: 'Most people come to their first meeting because someone asked them. We wrote the message for you.', text: 'Text message', email: 'Email', preview: 'The message says:' };
-const btn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-semibold text-sm transition-colors';
+const btn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-button font-semibold text-sm transition-colors';
 ---
 <div class="rounded-xl bg-black text-white p-5 sm:p-6">
   <p class="flex items-center gap-2 font-display font-extrabold text-lg"><UiIcon name="users" class="w-5 h-5 text-red-2" /> {t.title}</p>

@@ -36,6 +36,7 @@ export const ui = {
     skip: 'Skip to content',
     switchLabel: 'Español',
     switchLang: 'es',
+    langLabel: 'Language',
     nav: [
       { path: '/about/', label: 'About' },
       { path: '/events/', label: 'Events' },
@@ -52,6 +53,7 @@ export const ui = {
     skip: es.ui.skip,
     switchLabel: 'English',
     switchLang: 'en',
+    langLabel: 'Idioma',
     nav: es.ui.nav,
     join: es.ui.join,
     menuOpen: es.ui.menuOpen,

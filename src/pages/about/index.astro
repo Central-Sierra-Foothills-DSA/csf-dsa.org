@@ -1,4 +1,5 @@
 ---
+import Arrow from '../../components/Arrow.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -75,8 +76,8 @@ const linkClass = 'font-semibold text-red-dark hover:text-red underline underlin
             </p>
           </div>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href={href('/new-members/')} class="inline-flex items-center px-5 py-3 bg-red-dark hover:bg-black-1 text-white font-semibold rounded-md transition-colors">New here? Start here</a>
-            <a href={href('/learn/')} class="inline-flex items-center px-5 py-3 bg-mist hover:bg-black-4/60 font-semibold rounded-md transition-colors">What is democratic socialism?</a>
+            <a href={href('/new-members/')} class="inline-flex items-center px-5 py-3 bg-red-dark hover:bg-black-1 text-white font-semibold rounded-button transition-colors">New here? Start here</a>
+            <a href={href('/learn/')} class="inline-flex items-center px-5 py-3 bg-mist hover:bg-black-4/60 font-semibold rounded-button transition-colors">What is democratic socialism?</a>
           </div>
         </div>
         <div class="lg:col-span-5 rounded-2xl bg-black text-white p-7 sm:p-8 self-start">
@@ -200,7 +201,7 @@ const linkClass = 'font-semibold text-red-dark hover:text-red underline underlin
                 <a href={href(`/branches/${b.id}/`)} class="group flex items-center gap-3 p-3 rounded-lg bg-white ring-1 ring-black/10 hover:ring-red transition-colors">
                   <span class:list={['w-8 h-8 shrink-0 rounded-full font-display font-black text-sm flex items-center justify-center', b.data.status === 'forming' ? 'bg-white text-red-dark border-2 border-dashed border-red-dark' : 'bg-red-dark text-white']} aria-hidden="true">{i + 1}</span>
                   <span class="font-display font-bold flex-1 group-hover:text-red-dark">{b.data.name}{b.data.status === 'forming' && <span class="ml-2 align-middle inline-block px-2 py-0.5 rounded-full bg-red-dark text-white text-[0.65rem] font-bold uppercase tracking-wide">Coming soon</span>}</span>
-                  <span class="text-red-dark" aria-hidden="true">→</span>
+                  <Arrow class="text-red-dark" />
                 </a>
               </li>
             ))}
@@ -254,7 +255,7 @@ const linkClass = 'font-semibold text-red-dark hover:text-red underline underlin
         <p class="text-lg leading-relaxed flex-1">
           The chapter holds a General Meeting every year to elect officers, and at least four regular chapter meetings a year. Most branches meet monthly.
         </p>
-        <a href={href('/about/bylaws/')} class="mt-4 sm:mt-0 inline-flex shrink-0 items-center px-5 py-3 bg-black hover:bg-red text-white font-semibold rounded-md transition-colors">Read the bylaws →</a>
+        <a href={href('/about/bylaws/')} class="mt-4 sm:mt-0 inline-flex shrink-0 items-center gap-2 px-5 py-3 bg-black hover:bg-red text-white font-semibold rounded-button transition-colors">Read the bylaws <Arrow /></a>
       </div>
     </div>
   </section>
@@ -266,7 +267,7 @@ const linkClass = 'font-semibold text-red-dark hover:text-red underline underlin
         <ul class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {partners.map((p: { name: string; url?: string; blurb?: string }) => (
             <li class="bg-white rounded-xl p-5 ring-1 ring-black/10">
-              <h3 class="font-display font-bold text-lg">{p.url ? <a href={p.url} target="_blank" rel="noopener" class="hover:text-red-dark">{p.name} ↗</a> : p.name}</h3>
+              <h3 class="font-display font-bold text-lg">{p.url ? <a href={p.url} target="_blank" rel="noopener" class="hover:text-red-dark">{p.name} <Arrow external /></a> : p.name}</h3>
               {p.blurb && <p class="mt-1 text-sm text-black-2 leading-relaxed">{p.blurb}</p>}
             </li>
           ))}
@@ -279,7 +280,7 @@ const linkClass = 'font-semibold text-red-dark hover:text-red underline underlin
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="font-display font-black text-3xl sm:text-4xl">Questions about the chapter?</h2>
       <p class="mt-4 text-lg text-white/80">Email <a href={`mailto:${site.contactEmail}`} class="font-semibold text-red-3 hover:text-white underline underline-offset-4">{site.contactEmail}</a> or come to a meeting and ask in person.</p>
-      <a href={href('/events/')} class="mt-8 inline-flex items-center px-6 py-3.5 bg-red-dark hover:bg-black-1 text-white font-semibold rounded-md transition-colors">See upcoming events</a>
+      <a href={href('/events/')} class="mt-8 inline-flex items-center px-6 py-3.5 bg-red-dark hover:bg-black-1 text-white font-semibold rounded-button transition-colors">See upcoming events</a>
     </div>
   </section>
 </Base>

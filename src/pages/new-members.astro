@@ -1,4 +1,5 @@
 ---
+import Arrow from '../components/Arrow.astro';
 import Fold from '../components/Fold.astro';
 import WhatNext from '../components/WhatNext.astro';
 import InviteFriend from '../components/InviteFriend.astro';
@@ -53,8 +54,8 @@ const faqs = [
           </p>
         </div>
         <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-          <a href={href('/about/')} class="text-red-dark hover:text-red underline underline-offset-4 decoration-2">More about the chapter →</a>
-          <a href={href('/learn/')} class="text-red-dark hover:text-red underline underline-offset-4 decoration-2">What is democratic socialism? →</a>
+          <a href={href('/about/')} class="text-red-dark hover:text-red underline underline-offset-4 decoration-2">More about the chapter <Arrow /></a>
+          <a href={href('/learn/')} class="text-red-dark hover:text-red underline underline-offset-4 decoration-2">What is democratic socialism? <Arrow /></a>
         </div>
       </div>
       <Image src={tabling} alt="A chapter member talking with passersby at an outdoor tabling event" widths={[400, 720]} sizes="(min-width: 1024px) 440px, 100vw" class="lg:col-span-5 w-full h-64 sm:h-80 object-cover rounded-xl shadow-md ring-1 ring-black/10" />
@@ -72,7 +73,7 @@ const faqs = [
               <h3 class="font-display font-extrabold text-xl leading-tight">{s.title}</h3>
               <p class="mt-2 text-black-2 leading-relaxed">{s.body}</p>
               <a href={s.cta.href} target={s.cta.external ? '_blank' : undefined} rel={s.cta.external ? 'noopener' : undefined} class="mt-3 inline-flex items-center gap-1.5 font-semibold text-red-dark hover:text-red underline underline-offset-4 decoration-2">
-                {s.cta.label} {s.cta.external ? '↗' : '→'}
+                {s.cta.label} <Arrow external={s.cta.external} />
               </a>
             </div>
           </li>
@@ -98,7 +99,7 @@ const faqs = [
         <div class="mt-8">
           <EventList events={firstEvents} compact empty="No meetings or socials on the calendar right now. Check back soon." />
         </div>
-        <p class="mt-4"><a href={href('/events/')} class="font-semibold text-red-dark hover:text-red underline underline-offset-4">All upcoming events →</a></p>
+        <p class="mt-4"><a href={href('/events/')} class="font-semibold text-red-dark hover:text-red underline underline-offset-4">All upcoming events <Arrow /></a></p>
       </div>
       <div id="faq">
         <SectionHeading eyebrow="Common questions" title="Things people ask." />

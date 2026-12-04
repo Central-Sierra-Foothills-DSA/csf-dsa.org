@@ -57,10 +57,10 @@ Do not add a page at `/join`. That path belongs to the Solidarity Tech sign-up f
 | A branch's schedule, venue, or description | `src/content/branches/<name>.md`         |
 | Add a branch                     | New file in `src/content/branches/` (copy an existing one), plus its Spanish entry in `src/data/es/branches.json` |
 | A branch that is still forming   | `status: forming` in its file (see `truckee-north-tahoe.md`). It is listed with a "Coming soon" label, an outlined map pin, and an "I’m interested" email button, and is left out of branch counts, the steering committee math, and flyers. Change to `active` once it meets |
-| A campaign or endorsement        | `src/content/campaigns/<name>.md`                  |
+| A campaign or endorsement        | `src/content/campaigns/<name>.md` (optional `icon: eye`, `money` or `thumb` adds the animated drawing on the home page card; drawings and motion in `src/components/CampaignIcon.astro`, art in `src/assets/campaign-icons/`) |
 | Retire a campaign                | Set `status: completed` in its file. It moves to the archive. |
 | Post news or a win               | New file in `src/content/updates/` named `YYYY-MM-DD-short-title.md` |
-| Headline numbers on the home page | `src/data/wins.json`                              |
+| Wins band on the home page (four cards) | `src/data/wins.json` (`art` picks the drawing: `200`, `deflocked`, `first`, `trophy`); drawings in `src/assets/wins/`, wired up in `src/components/Activity.astro` |
 | Working groups                   | `src/data/working-groups.json`                     |
 | Allied organizations             | `src/data/partners.json` (`name`, optional `url` and `blurb`). The section on `/about/` appears once this has entries. |
 | New member guide and packet text | `src/data/member-guide.json`, then `npm run packet` (see below) |
@@ -78,8 +78,9 @@ Do not add a page at `/join`. That path belongs to the Solidarity Tech sign-up f
 | Social accounts (header icons, footer, home) | `social` in `src/data/site.json`; icons in `src/components/SocialIcon.astro` |
 | "Share this page" buttons        | `src/components/ShareLinks.astro` (plain links, no tracking scripts); add `<ShareLinks title="…" />` above `</Base>` |
 | Colors, fonts, global CSS        | `src/styles/global.css` (Tailwind `@theme` block)  |
+| Home page hero (gold panel, halftone photo, rose-and-wheat drawing) | `src/components/Hero.astro` (shared by `/` and `/es/`); art in `src/assets/hero/` |
 | Photos                           | `src/assets/photos/` (imported with `astro:assets`)|
-| Logos                            | `src/assets/logos/` (chapter badge, national logo) |
+| Logos                            | `src/assets/logos/` (chapter badge, national logo; `csf-dsa-nav.svg` is the menu logo from Figma) |
 | Fonts                            | `src/assets/fonts/` (Manifold DSA, self-hosted)    |
 | Favicon, share image             | `public/favicon.svg`, `public/images/og.png`       |
 
@@ -103,8 +104,12 @@ The site follows the DSA Design Guide: https://design.dsausa.org
 
 - Palette is DSA Red, DSA Black, and white. Tokens: `red` (#EC1F27) with tints
   `red-1` to `red-4`, `black` (#231F20) with tints `black-1` to `black-4`, `white`.
-  Two additions that are not guide values: `red-dark` (hover states, small red text
-  on white) and `mist` (light section background). Don't introduce other hues.
+  Four additions that are not guide values: `red-dark` (hover states, small red text
+  on white), `mist` (light section background), `gold` (#fddf05, from the chapter's Figma
+  design system; the home page hero panel, the open language switch, and menu hover), and
+  `black-pure` (#000, only the menu bar, at 95% opacity). Don't introduce other hues.
+- Buttons have square corners: use `rounded-button` (the `--radius-button` token, 0) on anything
+  that acts as a button. Tags, labels, chips, and cards keep their own radii.
 - Text on a red background goes on `red-dark`, not `red`: white on DSA Red is about 4.4:1, just
   under the 4.5:1 needed for normal-size text. Keep `red` for accents (rules, dots, borders,
   icons) and very large type. Printed flyers and the packet are exempt.
