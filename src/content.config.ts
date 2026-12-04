@@ -52,6 +52,8 @@ const campaigns = defineCollection({
     /** 'completed' moves it off the home page and into the archive. */
     status: z.enum(['active', 'completed']).default('active'),
     order: z.number().default(0),
+    /** Animated drawing on the home page card (see CampaignIcon.astro). Optional. */
+    icon: z.enum(['eye', 'money', 'thumb']).optional(),
     /** When the campaign started or the endorsement passed. */
     date: z.coerce.date().optional(),
     /** Branch file names (without .md) this campaign belongs to. Empty means chapter-wide. */

@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 // "Add our events to your calendar": subscribe links for a calendar feed.
 // A subscription keeps updating; the download is a one-time copy.
 // With no `feed`, it offers the whole chapter calendar (/events.ics) plus a list of
@@ -38,8 +39,8 @@ const t = es
       google: 'Google Calendar', apple: 'Apple or Outlook', download: 'Download (.ics)',
       more: 'Just one branch, or one kind of event?', moreBody: 'Subscribe to a smaller calendar instead:', branches: 'Branches', kinds: 'Kinds of event',
     };
-const btn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white ring-1 ring-black/15 hover:ring-red-dark hover:text-red-dark font-semibold text-sm transition-colors';
-const mini = 'px-2 py-1 rounded-md ring-1 ring-black/15 hover:ring-red-dark hover:text-red-dark text-xs font-semibold';
+const btn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-white ring-1 ring-black/15 hover:ring-red-dark hover:text-red-dark font-semibold text-sm transition-colors';
+const mini = 'px-2 py-1 rounded-button ring-1 ring-black/15 hover:ring-red-dark hover:text-red-dark text-xs font-semibold';
 const groups = [
   { label: t.branches, items: feeds.filter((f) => f.kind === 'branch') },
   { label: t.kinds, items: feeds.filter((f) => f.kind === 'type') },
@@ -52,7 +53,7 @@ const groups = [
       <p class="text-sm text-black-2 mt-1">{t.body}</p>
     </div>
     <div class:list={['mt-4 flex flex-wrap gap-2 shrink-0', !stack && 'sm:mt-0']}>
-      <a href={links.google} target="_blank" rel="noopener" class={btn}>{t.google} ↗</a>
+      <a href={links.google} target="_blank" rel="noopener" class={btn}>{t.google} <Arrow external /></a>
       <a href={links.webcal} class={btn}>{t.apple}</a>
       <a href={href(path)} download={one ? `csf-dsa-${one.slug}.ics` : 'csf-dsa-events.ics'} class={btn}>{t.download}</a>
     </div>
@@ -73,7 +74,7 @@ const groups = [
                   <li class="flex items-center justify-between gap-3 py-2">
                     <span class="text-sm font-semibold">{es ? f.nameEs : f.name}</span>
                     <span class="flex gap-1.5 shrink-0">
-                      <a href={l.google} target="_blank" rel="noopener" class={mini} aria-label={`${es ? f.nameEs : f.name}: Google Calendar`}>Google ↗</a>
+                      <a href={l.google} target="_blank" rel="noopener" class={mini} aria-label={`${es ? f.nameEs : f.name}: Google Calendar`}>Google <Arrow external /></a>
                       <a href={l.webcal} class={mini} aria-label={`${es ? f.nameEs : f.name}: ${t.apple}`}>Apple/Outlook</a>
                     </span>
                   </li>

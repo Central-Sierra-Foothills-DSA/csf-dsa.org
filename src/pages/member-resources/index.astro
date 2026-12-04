@@ -1,4 +1,5 @@
 ---
+import Arrow from '../../components/Arrow.astro';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Fold from '../../components/Fold.astro';
@@ -48,7 +49,7 @@ const flyerPreviews = ['join-not-alone', 'hangout-coffee', 'grass-valley-nevada-
 <Base title="Member resources" description="A guide for new members of Central Sierra Foothills DSA: how the chapter works, how to stay connected, our community standards, and a printable new member packet.">
   <PageHeader eyebrow="For members" title="Welcome to the chapter." lede="You joined. Here's how the chapter works, where the conversation happens, and how to find your place in the work.">
     <p class="mt-5 font-semibold">
-      Not a member yet? <a href={href('/new-members/')} class="underline underline-offset-4 decoration-2 hover:decoration-white/60">Start with New here →</a>
+      Not a member yet? <a href={href('/new-members/')} class="underline underline-offset-4 decoration-2 hover:decoration-white/60">Start with New here <Arrow /></a>
     </p>
   </PageHeader>
   <Journey current="joined" />
@@ -97,7 +98,7 @@ const flyerPreviews = ['join-not-alone', 'hangout-coffee', 'grass-valley-nevada-
           <p class="font-semibold tracking-[0.18em] uppercase text-xs text-red-2">Printable</p>
           <h2 class="mt-2 font-display font-extrabold text-2xl leading-tight">New member packet</h2>
           <p class="mt-3 text-white/75 leading-relaxed">Everything on this page, plus an optional workbook with reflection questions to fill in at your own pace.</p>
-          <a href={packet} download class="mt-5 inline-flex items-center gap-2 px-5 py-3 bg-red-dark hover:bg-white hover:text-black rounded-md font-semibold transition-colors">
+          <a href={packet} download class="mt-5 inline-flex items-center gap-2 px-5 py-3 bg-red-dark hover:bg-white hover:text-black rounded-button font-semibold transition-colors">
             Download the packet <span class="opacity-70 font-normal">(PDF)</span>
           </a>
         </div>
@@ -117,7 +118,7 @@ const flyerPreviews = ['join-not-alone', 'hangout-coffee', 'grass-valley-nevada-
             <h3 class="relative mt-4 font-display font-extrabold text-xl leading-tight">{m.title}</h3>
             <p class="relative mt-2 text-black-2 leading-relaxed">{m.body}</p>
             {i === 0 && (
-              <a href={site.links.joinDsaNational} target="_blank" rel="noopener" class:list={['relative mt-3 inline-flex', linkClass]}>Join or renew ↗</a>
+              <a href={site.links.joinDsaNational} target="_blank" rel="noopener" class:list={['relative mt-3 inline-flex items-center gap-1.5', linkClass]}>Join or renew <Arrow external /></a>
             )}
           </li>
         ))}
@@ -136,8 +137,8 @@ const flyerPreviews = ['join-not-alone', 'hangout-coffee', 'grass-valley-nevada-
           <p class="pl-4 border-l-4 border-red font-semibold">{structure.encourage}</p>
         </div>
         <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-          <a href={href('/branches/')} class={linkClass}>Find your branch →</a>
-          <a href={href('/about/#decisions')} class={linkClass}>How we make decisions →</a>
+          <a href={href('/branches/')} class={linkClass}>Find your branch <Arrow /></a>
+          <a href={href('/about/#decisions')} class={linkClass}>How we make decisions <Arrow /></a>
         </div>
       </div>
       <div class="lg:col-span-7">
@@ -210,7 +211,7 @@ const flyerPreviews = ['join-not-alone', 'hangout-coffee', 'grass-valley-nevada-
               <p class:list={['mt-2 leading-relaxed flex-1', i === 0 ? 'text-white/75' : 'text-black-2']}>{t.body}</p>
               <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}
                  class:list={['mt-4 font-semibold underline underline-offset-4 decoration-2 after:absolute after:inset-0', i === 0 ? 'text-red-2 group-hover:text-white' : 'text-red-dark group-hover:text-red']}>
-                {t.label} {link.external ? '↗' : '→'}
+                {t.label} <Arrow external={link.external} />
               </a>
             </li>
           );
@@ -239,7 +240,7 @@ const flyerPreviews = ['join-not-alone', 'hangout-coffee', 'grass-valley-nevada-
           <h3 class="hidden md:flex items-center gap-3 font-display font-extrabold text-xl"><span class="w-10 h-10 rounded-full bg-red-dark flex items-center justify-center"><UiIcon name="users" class="w-5 h-5" /></span>No harassment, anywhere</h3>
           {standards.harassment.map((p, i) => <p class:list={['text-white/80 leading-relaxed', i === 0 ? 'mt-4 md:mt-5' : 'mt-3']}>{p}</p>)}
           <p class="mt-4">
-            <a href={standards.harassmentPolicyUrl} target="_blank" rel="noopener" class="font-semibold text-red-2 hover:text-white underline underline-offset-4">DSA's national harassment policy ↗</a>
+            <a href={standards.harassmentPolicyUrl} target="_blank" rel="noopener" class="font-semibold text-red-2 hover:text-white underline underline-offset-4">DSA's national harassment policy <Arrow external /></a>
           </p>
         </div>
         </Fold>
@@ -282,7 +283,7 @@ const flyerPreviews = ['join-not-alone', 'hangout-coffee', 'grass-valley-nevada-
       </ol>
       <div class="mt-8 lg:flex lg:items-center lg:gap-8">
         <p class="text-lg leading-relaxed max-w-3xl flex-1">{workbook.share}</p>
-        <a href={packet} download class="mt-4 lg:mt-0 inline-flex shrink-0 items-center gap-2 px-5 py-3 bg-black hover:bg-red-dark text-white font-semibold rounded-md transition-colors"><UiIcon name="document" /> Download the packet (PDF)</a>
+        <a href={packet} download class="mt-4 lg:mt-0 inline-flex shrink-0 items-center gap-2 px-5 py-3 bg-black hover:bg-red-dark text-white font-semibold rounded-button transition-colors"><UiIcon name="document" /> Download the packet (PDF)</a>
       </div>
     </div>
   </section>
@@ -292,8 +293,8 @@ const flyerPreviews = ['join-not-alone', 'hangout-coffee', 'grass-valley-nevada-
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
       <div>
         <SectionHeading eyebrow="Tabling and events" title="Flyers and printables." lede="Chapter and branch flyers you can fill in with event details, plus a table sign, a sign-in sheet, a handout, a community standards poster, and images for social media." />
-        <a href={href('/member-resources/printables/')} class="mt-6 inline-flex items-center gap-2 px-5 py-3 bg-red-dark hover:bg-black-1 text-white rounded-md font-semibold transition-colors">
-          Browse the flyers →
+        <a href={href('/member-resources/printables/')} class="mt-6 inline-flex items-center gap-2 px-5 py-3 bg-red-dark hover:bg-black-1 text-white rounded-button font-semibold transition-colors">
+          Browse the flyers <Arrow />
         </a>
       </div>
       <a href={href('/member-resources/printables/')} class="group relative block h-72 sm:h-96" aria-label="Browse the flyers">

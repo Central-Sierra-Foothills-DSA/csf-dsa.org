@@ -1,4 +1,5 @@
 ---
+import Arrow from '../../components/Arrow.astro';
 // Spanish "New here" page. Mirrors src/pages/new-members.astro.
 import Fold from '../../components/Fold.astro';
 import WhatNext from '../../components/WhatNext.astro';
@@ -44,8 +45,8 @@ const linkClass = 'font-semibold text-red-dark hover:text-red underline underlin
           <p>Central Sierra Foothills DSA es el capítulo de los condados de {counties}. Tenemos unos {site.approxMembers} miembros y cuatro ramas locales. Llevamos campañas, vamos a los concejos municipales, ponemos mesas informativas en eventos de la comunidad y nos cuidamos entre nosotros.</p>
         </div>
         <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-          <a href={href('/es/nosotros/')} class={linkClass}>Más sobre el capítulo →</a>
-          <a href={href('/es/aprender/')} class={linkClass}>¿Qué es el socialismo democrático? →</a>
+          <a href={href('/es/nosotros/')} class={linkClass}>Más sobre el capítulo <Arrow /></a>
+          <a href={href('/es/aprender/')} class={linkClass}>¿Qué es el socialismo democrático? <Arrow /></a>
         </div>
       </div>
       <Image src={tabling} alt="Un miembro del capítulo conversa con gente que pasa junto a una mesa informativa al aire libre" widths={[400, 720]} sizes="(min-width: 1024px) 440px, 100vw" class="lg:col-span-5 w-full h-64 sm:h-80 object-cover rounded-xl shadow-md ring-1 ring-black/10" />
@@ -62,7 +63,7 @@ const linkClass = 'font-semibold text-red-dark hover:text-red underline underlin
             <div>
               <h3 class="font-display font-extrabold text-xl leading-tight">{s.title}</h3>
               <p class="mt-2 text-black-2 leading-relaxed">{s.body}</p>
-              <a href={s.cta.href} target={s.cta.external ? '_blank' : undefined} rel={s.cta.external ? 'noopener' : undefined} class:list={['mt-3 inline-flex items-center gap-1.5', linkClass]}>{s.cta.label} {s.cta.external ? '↗' : '→'}</a>
+              <a href={s.cta.href} target={s.cta.external ? '_blank' : undefined} rel={s.cta.external ? 'noopener' : undefined} class:list={['mt-3 inline-flex items-center gap-1.5', linkClass]}>{s.cta.label} <Arrow external={s.cta.external} /></a>
             </div>
           </li>
         ))}
@@ -85,7 +86,7 @@ const linkClass = 'font-semibold text-red-dark hover:text-red underline underlin
       <div>
         <SectionHeading eyebrow="Buenos primeros eventos" title="Escoge uno y ven." lede={esText.events.titlesNote} />
         <div class="mt-8"><EventList events={firstEvents} lang="es" compact empty="No hay reuniones ni convivios en el calendario por ahora. Vuelve pronto." /></div>
-        <p class="mt-4"><a href={href('/es/eventos/')} class={linkClass}>Todos los eventos →</a></p>
+        <p class="mt-4"><a href={href('/es/eventos/')} class={linkClass}>Todos los eventos <Arrow /></a></p>
       </div>
       <div>
         <SectionHeading eyebrow="Preguntas frecuentes" title="Lo que la gente pregunta." />

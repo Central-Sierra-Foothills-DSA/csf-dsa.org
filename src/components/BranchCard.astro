@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 // A branch at a glance, for the branches page. The whole card links to the branch page.
 import type { CollectionEntry } from 'astro:content';
 import UiIcon from './UiIcon.astro';
@@ -46,6 +47,6 @@ const next = forming ? undefined : upcomingEvents().find((e) => typeOf(e) === 'm
     ) : (
       <span>Next date on the calendar soon</span>
     )}
-    <span aria-hidden="true">→</span>
+    <Arrow />
   </div>
 </article>

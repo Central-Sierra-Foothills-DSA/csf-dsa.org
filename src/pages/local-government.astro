@@ -1,4 +1,5 @@
 ---
+import Arrow from '../components/Arrow.astro';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -57,7 +58,7 @@ const tabCss = tabs
   .map((t) => `.lg-tabs:has(input[value="${t.id}"]:checked) [data-panel]:not([data-panel="${t.id}"]) { display: none; }`)
   .join(' ');
 
-const linkBtn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-semibold text-sm transition-colors';
+const linkBtn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-button font-semibold text-sm transition-colors';
 ---
 <Base title="Local government" description="Where and when your city council and county board of supervisors meet in Placer, Nevada, El Dorado, and Sierra counties.">
   <PageHeader eyebrow="Local government" title="Show up where decisions get made." lede="City councils and county boards decide a lot about daily life, and most meetings are nearly empty. Here's where to find yours.">
@@ -110,7 +111,7 @@ const linkBtn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-semi
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div class="lg:col-span-5">
           <SectionHeading eyebrow="We'll be there" title="Meetings on our calendar." tone="dark" lede="These are the ones where our campaigns are on the agenda. Come along, and bring a friend." />
-          <a href={href('/events/')} class={`${linkBtn} mt-6 bg-white text-red-dark hover:bg-black hover:text-white`}>All upcoming events →</a>
+          <a href={href('/events/')} class={`${linkBtn} mt-6 bg-white text-red-dark hover:bg-black hover:text-white`}>All upcoming events <Arrow /></a>
         </div>
         <div class="lg:col-span-7 rounded-2xl bg-white text-black p-5 sm:p-6 shadow-xl">
           <EventList events={civic} compact />
@@ -140,7 +141,7 @@ const linkBtn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-semi
                   <p class="text-white/70">{g.board.body}</p>
                   {g.board.schedule && <p class="mt-4 flex gap-2.5 text-sm leading-relaxed"><UiIcon name="calendar" class="w-4 h-4 mt-0.5 shrink-0 text-red-2" /><span>{g.board.schedule}</span></p>}
                   {g.board.location && <p class="mt-2 flex gap-2.5 text-sm leading-relaxed text-white/80"><UiIcon name="pin" class="w-4 h-4 mt-0.5 shrink-0 text-red-2" /><span>{g.board.location}</span></p>}
-                  <a href={g.board.meetingsUrl!} target="_blank" rel="noopener" class={`${linkBtn} mt-auto self-start bg-red-dark hover:bg-red text-white`} style="margin-top:1.5rem">Agendas and meeting dates ↗</a>
+                  <a href={g.board.meetingsUrl!} target="_blank" rel="noopener" class={`${linkBtn} mt-auto self-start bg-red-dark hover:bg-red text-white`} style="margin-top:1.5rem">Agendas and meeting dates <Arrow external /></a>
                 </article>
               )}
               {g.local.map((j) => (
@@ -150,7 +151,7 @@ const linkBtn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-semi
                   <p class="text-sm text-black-2">{j.body}</p>
                   {j.schedule && <p class="mt-3 flex gap-2.5 text-sm leading-relaxed"><UiIcon name="calendar" class="w-4 h-4 mt-0.5 shrink-0 text-red-dark" /><span>{j.schedule}</span></p>}
                   {j.location && <p class="mt-1.5 flex gap-2.5 text-sm leading-relaxed text-black-2"><UiIcon name="pin" class="w-4 h-4 mt-0.5 shrink-0 text-red-dark" /><span>{j.location}</span></p>}
-                  <a href={j.meetingsUrl!} target="_blank" rel="noopener" class="mt-auto pt-4 font-semibold text-red-dark hover:text-red underline underline-offset-4 decoration-2">Agendas and meeting dates ↗</a>
+                  <a href={j.meetingsUrl!} target="_blank" rel="noopener" class="mt-auto pt-4 font-semibold text-red-dark hover:text-red underline underline-offset-4 decoration-2">Agendas and meeting dates <Arrow external /></a>
                 </article>
               ))}
             </div>
@@ -174,7 +175,7 @@ const linkBtn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-semi
                   <a href={t.url} target="_blank" rel="noopener" class="group flex gap-4 h-full p-5 rounded-xl ring-1 ring-black/10 hover:ring-red-dark hover:bg-red-dark hover:text-white transition-colors">
                     <span class="w-11 h-11 shrink-0 rounded-full bg-mist text-red-dark group-hover:bg-white flex items-center justify-center"><UiIcon name={toolIcon(t)} class="w-5 h-5" /></span>
                     <span>
-                      <span class="block font-display font-bold text-lg leading-snug">{t.label} <span aria-hidden="true">↗</span></span>
+                      <span class="block font-display font-bold text-lg leading-snug">{t.label} <Arrow external /></span>
                       <span class="block mt-1 text-sm text-black-2 group-hover:text-white/90 leading-relaxed">{t.what}</span>
                     </span>
                   </a>
@@ -193,8 +194,8 @@ const linkBtn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-semi
       <h2 class="font-display font-black text-3xl sm:text-4xl">An empty room is a missed chance.</h2>
       <p class="mt-4 text-lg text-white/80">Come to a meeting with us. You don't have to speak, and you don't have to be an expert.</p>
       <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-        <a href={href('/events/')} class="px-6 py-3 bg-red-dark hover:bg-red rounded-md font-semibold transition-colors">See upcoming meetings</a>
-        <a href={href('/branches/')} class="px-6 py-3 ring-2 ring-white/40 hover:ring-white rounded-md font-semibold transition-colors">Find your branch</a>
+        <a href={href('/events/')} class="px-6 py-3 bg-red-dark hover:bg-red rounded-button font-semibold transition-colors">See upcoming meetings</a>
+        <a href={href('/branches/')} class="px-6 py-3 ring-2 ring-white/40 hover:ring-white rounded-button font-semibold transition-colors">Find your branch</a>
       </div>
     </div>
   </section>

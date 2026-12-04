@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 // "Find your fit": one question that points to a working group or a first step.
 // Works without JavaScript: the answers are radio buttons, and CSS shows the
 // matching result. Nothing is sent or stored. Options are in src/data/quiz.json.
@@ -28,7 +29,7 @@ const branchesPath = es ? '/es/ramas/' : '/branches/';
 const eventsPath = es ? '/es/eventos/' : '/events/';
 const groupsPath = es ? '/es/nosotros/#ramas-y-grupos' : '/about/#branches-and-groups';
 const css = options.map((o) => `.fit-quiz:has(#${o.id}:checked) [data-result="${o.id}"] { display: block; }`).join(' ');
-const btn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-semibold text-sm transition-colors';
+const btn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-button font-semibold text-sm transition-colors';
 ---
 <div class="fit-quiz grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
   <style set:html={css}></style>
@@ -62,7 +63,7 @@ const btn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-semibold
             <p class="mt-2 text-white/90 leading-relaxed">{o.group.description}</p>
             <p class="mt-4 font-semibold">{t.next}</p>
             <div class="mt-4 flex flex-wrap gap-2">
-              <a href={href(branchesPath)} class={`${btn} bg-white text-red-dark hover:bg-black hover:text-white`}>{t.branch} →</a>
+              <a href={href(branchesPath)} class={`${btn} bg-white text-red-dark hover:bg-black hover:text-white`}>{t.branch} <Arrow /></a>
               <a href={href(groupsPath)} class={`${btn} ring-1 ring-white/50 hover:bg-white/10`}>{t.groupsLink}</a>
             </div>
           </>
@@ -71,7 +72,7 @@ const btn = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-semibold
             <p class="font-display font-black text-3xl leading-tight">{t.unsureTitle}</p>
             <p class="mt-2 text-white/90 leading-relaxed">{t.unsureBody}</p>
             <div class="mt-4 flex flex-wrap gap-2">
-              <a href={href(eventsPath)} class={`${btn} bg-white text-red-dark hover:bg-black hover:text-white`}>{t.events} →</a>
+              <a href={href(eventsPath)} class={`${btn} bg-white text-red-dark hover:bg-black hover:text-white`}>{t.events} <Arrow /></a>
               <a href={href(branchesPath)} class={`${btn} ring-1 ring-white/50 hover:bg-white/10`}>{t.branch}</a>
             </div>
           </>

@@ -1,4 +1,5 @@
 ---
+import Arrow from '../../../components/Arrow.astro';
 // A printable one-page calendar of the month's events (US Letter), for tabling and
 // bulletin boards. Built with the site every morning, so it's always current; there
 // is no PDF to regenerate. Pages exist for this month and next. Linked from the
@@ -44,7 +45,7 @@ const others = printMonths().filter((m) => m.key !== month);
   <nav class="print:hidden max-w-[8.5in] mx-auto mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-white px-4 py-3 text-sm">
     <span>Print this page on Letter paper (<kbd>Ctrl</kbd>+<kbd>P</kbd> or <kbd>⌘</kbd>+<kbd>P</kbd>), with margins set to none, or save it as a PDF.</span>
     <span class="flex gap-3 font-semibold">
-      {others.map((m) => <a href={href(`/events/print/${m.key}/`)} class="text-red-dark underline underline-offset-4">{m.label} →</a>)}
+      {others.map((m) => <a href={href(`/events/print/${m.key}/`)} class="text-red-dark underline underline-offset-4">{m.label} <Arrow /></a>)}
       <a href={href('/events/')} class="text-red-dark underline underline-offset-4">Back to events</a>
     </span>
   </nav>

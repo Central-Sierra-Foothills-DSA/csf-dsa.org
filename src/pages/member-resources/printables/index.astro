@@ -1,4 +1,5 @@
 ---
+import Arrow from '../../../components/Arrow.astro';
 // The flyer library. Text in src/data/printables.json; files built by `npm run printables`.
 // Member uploads come from src/flyers/ (see src/lib/uploads.ts).
 //
@@ -46,7 +47,7 @@ const tabCss = tabs
   .map((t) => `.flyer-tabs:has(input[value="${t.id}"]:checked) ~ .flyer-panels > [data-panel]:not([data-panel="${t.id}"]) { display: none; }`)
   .join('\n');
 
-const pill = 'inline-block px-2.5 py-1 rounded-md bg-mist hover:bg-red-dark hover:text-white text-sm font-semibold transition-colors';
+const pill = 'inline-block px-2.5 py-1 rounded-button bg-mist hover:bg-red-dark hover:text-white text-sm font-semibold transition-colors';
 ---
 <Base title="Flyers and printables" description="Printable flyers and social media images for Central Sierra Foothills DSA, for tabling, meetings, and events. Fill in your event details before you print.">
   <PageHeader
@@ -155,7 +156,7 @@ const pill = 'inline-block px-2.5 py-1 rounded-md bg-mist hover:bg-red-dark hove
               <p class="mt-1 text-sm text-black-2">A one-page calendar of chapter events with a QR code. It’s built from the live calendar every morning, so print it fresh from your browser.</p>
             </div>
             <p class="mt-3 sm:mt-0 flex flex-wrap gap-2 shrink-0">
-              {printMonths().map((m) => <a href={href(`/events/print/${m.key}/`)} class="inline-flex items-center px-4 py-2.5 rounded-md bg-white ring-1 ring-black/15 hover:ring-red-dark hover:text-red-dark font-semibold text-sm transition-colors">{m.label}</a>)}
+              {printMonths().map((m) => <a href={href(`/events/print/${m.key}/`)} class="inline-flex items-center px-4 py-2.5 rounded-button bg-white ring-1 ring-black/15 hover:ring-red-dark hover:text-red-dark font-semibold text-sm transition-colors">{m.label}</a>)}
             </p>
           </div>
           <ul class="tray mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -182,7 +183,7 @@ const pill = 'inline-block px-2.5 py-1 rounded-md bg-mist hover:bg-red-dark hove
           <div class="flex flex-wrap items-start justify-between gap-4">
             <p class="max-w-2xl text-lg text-black-1 leading-relaxed">Flyers for specific events and campaigns, uploaded by members and reviewed by the steering committee.</p>
             <div class="text-right">
-              <a href={uploadFolder} target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 bg-red-dark hover:bg-black-1 text-white rounded-md font-semibold transition-colors">Add a flyer <span aria-hidden="true">↗</span></a>
+              <a href={uploadFolder} target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 bg-red-dark hover:bg-black-1 text-white rounded-button font-semibold transition-colors">Add a flyer <Arrow external /></a>
               <p class="mt-1.5 text-xs text-black-2">Needs a GitHub account with access to the site.</p>
             </div>
           </div>
@@ -194,7 +195,7 @@ const pill = 'inline-block px-2.5 py-1 rounded-md bg-mist hover:bg-red-dark hove
                     {u.preview ? (
                       <img src={u.preview} alt={`Preview: ${u.title}`} loading="lazy" class="max-w-full max-h-full w-auto h-auto shadow-md" />
                     ) : (
-                      <span class="w-20 h-24 rounded-md bg-red-dark text-white font-display font-black text-xl flex items-end justify-center pb-3 shadow-md" aria-hidden="true">PDF</span>
+                      <span class="w-20 h-24 rounded-button bg-red-dark text-white font-display font-black text-xl flex items-end justify-center pb-3 shadow-md" aria-hidden="true">PDF</span>
                     )}
                   </div>
                   <div class="p-4 flex-1 flex flex-col">
