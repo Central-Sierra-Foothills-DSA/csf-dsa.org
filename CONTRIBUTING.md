@@ -93,7 +93,7 @@ Every pull request can get its own copy of the site, so reviewers can click thro
 the change before it is merged:
 
 ```
-https://central-sierra-foothills-dsa.github.io/csf-dsa.org/pr-preview/pr-<number>/
+https://csf-dsa.org/pr-preview/pr-<number>/
 ```
 
 A bot comments on the pull request with the link. The preview has a banner at the top

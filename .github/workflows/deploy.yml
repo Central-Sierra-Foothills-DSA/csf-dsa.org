@@ -1,8 +1,8 @@
 # Builds the site and publishes it to GitHub Pages, together with a preview
 # page for every open pull request.
 #
-#   Live site:   https://central-sierra-foothills-dsa.github.io/csf-dsa.org/
-#   PR preview:  https://central-sierra-foothills-dsa.github.io/csf-dsa.org/pr-preview/pr-<number>/
+#   Live site:   https://csf-dsa.org/
+#   PR preview:  https://csf-dsa.org/pr-preview/pr-<number>/
 #
 # GitHub Pages serves one bundle per repo, so every run rebuilds main plus each
 # open pull request that is allowed a preview, and publishes them together.
@@ -12,7 +12,8 @@
 # build time, so a daily rebuild keeps the list fresh), on demand, and whenever
 # a pull request is opened, updated, closed, or given the `preview` label.
 #
-# Requires: repo Settings -> Pages -> Source set to "GitHub Actions".
+# Requires: repo Settings -> Pages -> Source set to "GitHub Actions", and
+# Custom domain set to csf-dsa.org.
 #
 # ---------------------------------------------------------------------------
 # Who gets a preview
@@ -62,10 +63,12 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Where the site is served from. When csf-dsa.org is pointed at GitHub Pages,
-  # set SITE_URL to https://csf-dsa.org and SITE_BASE to an empty string.
-  SITE_URL: https://central-sierra-foothills-dsa.github.io
-  SITE_BASE: /csf-dsa.org
+  # Where the site is served from. SITE_BASE is empty because the custom domain
+  # serves the site from the top level. To go back to the github.io project
+  # address, set SITE_URL to https://central-sierra-foothills-dsa.github.io
+  # and SITE_BASE to /csf-dsa.org.
+  SITE_URL: https://csf-dsa.org
+  SITE_BASE: ''
   PREVIEW_LABEL: preview
 
 jobs:
