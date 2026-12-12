@@ -1,0 +1,74 @@
+# Builds a preview copy of the site for a pull request and saves it as an
+# artifact. It does not publish anything. deploy.yml picks the artifact up
+# afterwards and decides whether to publish it.
+#
+# ---------------------------------------------------------------------------
+# Safety notes for whoever edits this file
+#
+# This is the only workflow that builds pull request code for a preview, so it
+# uses the plain `pull_request` trigger. For a pull request from a fork GitHub
+# then gives it a read-only token, no secrets, and a cache that is kept apart
+# from main's. A pull request can change this file for its own run, which is
+# fine: nothing here is trusted. deploy.yml treats the artifact as untrusted
+# files and works out for itself who is allowed a preview.
+#
+# Do not switch this to `pull_request_target`, and do not add secrets or write
+# permissions. GitHub blocks `pull_request_target` on public repositories by
+# default (since December 2026) because building pull request code under it has
+# led to repositories being taken over.
+name: Preview build
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-build-${{ github.event.pull_request.number }}
+  # Only new commits replace a build that is still running. Otherwise adding an
+  # unrelated label mid-build would cancel it and leave no preview.
+  cancel-in-progress: ${{ github.event.action == 'synchronize' }}
+
+jobs:
+  build:
+    # Nothing to build when the pull request closes. Label events only matter
+    # when the label is the preview label.
+    if: >-
+      github.event.action != 'closed'
+      && ((github.event.action != 'labeled' && github.event.action != 'unlabeled')
+          || github.event.label.name == 'preview')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+        env:
+          # Must match where deploy.yml puts previews: SITE_BASE there, then
+          # /pr-preview/pr-<number>.
+          BASE_PATH: /pr-preview/pr-${{ github.event.pull_request.number }}
+          PUBLIC_PREVIEW_PR: ${{ github.event.pull_request.number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-pr-${{ github.event.pull_request.number }}
+          path: dist
+          # deploy.yml republishes this copy on every run while the pull
+          # request is open, so keep it as long as GitHub allows.
+          retention-days: 90
+
+  # Always runs, so this workflow finishes (and deploy.yml is told) even when
+  # there was nothing to build, such as when a pull request closes and its
+  # preview has to come down.
+  done:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Build result - ${{ needs.build.result }}"

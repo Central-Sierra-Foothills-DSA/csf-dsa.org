@@ -42,6 +42,12 @@ every push to `main`, once a day, and on demand. It also publishes a preview pag
 each open pull request at `/pr-preview/pr-<number>/` and comments on the pull request
 with the link. See [CONTRIBUTING.md](CONTRIBUTING.md) for who gets a preview.
 
+Previews are made in two steps. `.github/workflows/preview-build.yml` builds the pull
+request's code with no access to anything and saves the result. `deploy.yml` then runs
+from `main`, decides who is allowed a preview (`.github/scripts/plan-previews.sh`), and
+publishes the saved files. Pull request code is never run by the workflow that can
+publish.
+
 `.github/workflows/ci.yml` builds every pull request so a broken change is caught
 before it merges.
 
