@@ -239,8 +239,10 @@ The preview banner in `src/layouts/Base.astro` is switched on by `PUBLIC_PREVIEW
 
 - Don't add a CMS, backend, or analytics without discussing in an issue first.
 - Don't commit secrets. There are none needed.
-- Don't loosen `.github/workflows/deploy.yml`. It runs pull request code in one
-  sandboxed job only. Read the safety notes at the top of that file first.
+- Don't loosen `.github/workflows/deploy.yml` or `preview-build.yml`. Pull request code
+  is built only by `preview-build.yml`, with a read-only token and no secrets. `deploy.yml`
+  publishes and never runs pull request code. Don't use `pull_request_target`: GitHub
+  blocks it on public repositories. Read the safety notes at the top of both files first.
 - Don't invent chapter facts (meeting times, venues, endorsements). If something
   is unknown, say "check the calendar" and link to it.
 - Don't publish members' names, photos, or contact details without their say-so.

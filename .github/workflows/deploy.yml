@@ -4,13 +4,14 @@
 #   Live site:   https://csf-dsa.org/
 #   PR preview:  https://csf-dsa.org/pr-preview/pr-<number>/
 #
-# GitHub Pages serves one bundle per repo, so every run rebuilds main plus each
-# open pull request that is allowed a preview, and publishes them together.
-# When a pull request is merged or closed, the next run drops its preview.
+# GitHub Pages serves one bundle per repo, so every run rebuilds main, adds the
+# saved preview build of each open pull request that is allowed one, and
+# publishes them together. When a pull request is merged or closed, the next
+# run drops its preview.
 #
 # Runs on every push to main, once a day (events come from Solidarity Tech at
 # build time, so a daily rebuild keeps the list fresh), on demand, and whenever
-# a pull request is opened, updated, closed, or given the `preview` label.
+# preview-build.yml finishes for a pull request.
 #
 # Requires: repo Settings -> Pages -> Source set to "GitHub Actions", and
 # Custom domain set to csf-dsa.org.
@@ -21,8 +22,9 @@
 #   - Pull requests from a branch in this repo, or from an org member or
 #     collaborator: automatically.
 #   - Pull requests from anyone else: only after a maintainer adds the
-#     `preview` label. If the author then pushes new commits, the label is
-#     removed and a maintainer has to look again and re-add it.
+#     `preview` label. The label counts for the commits that were there when it
+#     was added. If the author then pushes new commits, the label is removed
+#     and a maintainer has to look again and re-add it.
 #
 # Why the gate: a preview puts whatever the pull request contains on the
 # chapter's own web address. A maintainer should glance at an outside
@@ -31,18 +33,20 @@
 # ---------------------------------------------------------------------------
 # Safety notes for whoever edits this file
 #
-# This workflow uses `pull_request_target`, which runs with this repo's
-# permissions even for pull requests from forks. To keep that safe:
+# This workflow never checks out or runs pull request code. It always runs the
+# copy of itself on main, with main's code.
 #
-#   - Pull request code is only ever checked out and run in `build-previews`,
-#     which has a read-only token, no secrets, and no shared cache.
-#   - The jobs that can publish or comment never check out or run pull
-#     request code. They only move finished files around.
-#   - The main build is fingerprinted, and `deploy` checks the fingerprint, so
-#     a preview build cannot swap in a different main site.
+#   - Pull request code is built by preview-build.yml, under the plain
+#     `pull_request` trigger: read-only token, no secrets, its own cache.
+#   - This workflow only downloads the files that build produced and copies
+#     them under /pr-preview/. Treat those files as untrusted: never run them,
+#     source them, or read settings from them.
+#   - Who is allowed a preview is decided in .github/scripts/plan-previews.sh
+#     from GitHub's API, not from anything a pull request can write.
 #
-# Do not add secrets, a cache, or write permissions to `build-previews`, and
-# do not check out pull request code in any other job.
+# Do not add `pull_request_target` back, and do not check out pull request
+# code here. GitHub blocks `pull_request_target` on public repositories by
+# default.
 name: Deploy
 
 on:
@@ -51,8 +55,9 @@ on:
   schedule:
     - cron: '0 14 * * *' # daily, 6 AM Pacific in winter, 7 AM in summer
   workflow_dispatch:
-  pull_request_target:
-    types: [opened, reopened, synchronize, closed, labeled, unlabeled]
+  workflow_run:
+    workflows: [Preview build]
+    types: [completed]
 
 # Default for every job: read-only. Jobs that need more ask for it below.
 permissions:
@@ -66,7 +71,7 @@ env:
   # Where the site is served from. SITE_BASE is empty because the custom domain
   # serves the site from the top level. To go back to the github.io project
   # address, set SITE_URL to https://central-sierra-foothills-dsa.github.io
-  # and SITE_BASE to /csf-dsa.org.
+  # and SITE_BASE to /csf-dsa.org (and BASE_PATH in preview-build.yml to match).
   SITE_URL: https://csf-dsa.org
   SITE_BASE: ''
   PREVIEW_LABEL: preview
@@ -74,50 +79,32 @@ env:
 jobs:
   # Work out which open pull requests get a preview this run.
   plan:
-    # Label events only matter when the label is the preview label.
-    if: >-
-      github.event_name != 'pull_request_target'
-      || (github.event.action != 'labeled' && github.event.action != 'unlabeled')
-      || github.event.label.name == 'preview'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: write # to remove the preview label, see below
+      actions: read # to find each pull request's saved build
+      pull-requests: write # to remove the preview label, see the script
     outputs:
+      status: ${{ steps.list.outputs.status }}
       previews: ${{ steps.list.outputs.previews }}
-      count: ${{ steps.list.outputs.count }}
-    env:
-      GH_TOKEN: ${{ github.token }}
-      REPO: ${{ github.repository }}
     steps:
-      - name: Withdraw approval when an outside contributor pushes new commits
-        if: github.event_name == 'pull_request_target' && github.event.action == 'synchronize'
-        env:
-          PR: ${{ github.event.pull_request.number }}
-          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          ASSOCIATION: ${{ github.event.pull_request.author_association }}
-        run: |
-          case "$ASSOCIATION" in OWNER|MEMBER|COLLABORATOR) exit 0 ;; esac
-          if [ "$HEAD_REPO" = "$REPO" ]; then exit 0; fi
-          gh api -X DELETE "repos/$REPO/issues/$PR/labels/$PREVIEW_LABEL" >/dev/null 2>&1 || true
-
+      - uses: actions/checkout@v4 # main: this is where the script comes from
+        with:
+          persist-credentials: false
       - name: List pull requests that get a preview
         id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
-          previews=$(gh api "repos/$REPO/pulls?state=open&per_page=100" | jq -c --arg repo "$REPO" --arg label "$PREVIEW_LABEL" '
-            [ .[]
-              | select(
-                  (.head.repo.full_name == $repo)
-                  or (.author_association | IN("OWNER", "MEMBER", "COLLABORATOR"))
-                  or any(.labels[]; .name == $label)
-                )
-              | { number: .number }
-            ]')
+          status=$(.github/scripts/plan-previews.sh)
+          previews=$(echo "$status" | jq -c '[.[] | select(.allowed and .run_id != null) | {number, run_id}]')
+          echo "status=$status" >> "$GITHUB_OUTPUT"
           echo "previews=$previews" >> "$GITHUB_OUTPUT"
-          echo "count=$(echo "$previews" | jq 'length')" >> "$GITHUB_OUTPUT"
+          echo "Open pull requests: $status"
           echo "Previews this run: $previews"
 
-  # Build the live site from main. This job runs trusted code only.
+  # Build the live site from main.
   build-main:
     needs: plan
     runs-on: ubuntu-latest
@@ -144,47 +131,15 @@ jobs:
           path: site-main.tar
           retention-days: 1
 
-  # Build each pull request. This is the only job that runs pull request code,
-  # so it gets a read-only token, no secrets, and no cache.
-  build-previews:
-    needs: plan
-    if: needs.plan.outputs.count != '0'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false # one broken pull request must not block the others
-      matrix:
-        pr: ${{ fromJSON(needs.plan.outputs.previews) }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: refs/pull/${{ matrix.pr.number }}/head
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm ci
-      - run: npm run build
-        env:
-          BASE_PATH: ${{ env.SITE_BASE }}/pr-preview/pr-${{ matrix.pr.number }}
-          PUBLIC_PREVIEW_PR: ${{ matrix.pr.number }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: preview-pr-${{ matrix.pr.number }}
-          path: dist
-          retention-days: 1
-
   # Put main and the previews together and publish. Never runs pull request
   # code: it only unpacks finished files into place.
   deploy:
-    needs: [plan, build-main, build-previews]
-    # Publish whenever main built, even if a preview build failed or was skipped.
-    if: always() && needs.plan.result == 'success' && needs.build-main.result == 'success'
+    needs: [plan, build-main]
     runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write
+      actions: read # to download the saved preview builds
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -197,26 +152,22 @@ jobs:
         env:
           EXPECTED: ${{ needs.build-main.outputs.sha256 }}
         run: echo "$EXPECTED  incoming/main/site-main.tar" | sha256sum -c -
-      - uses: actions/download-artifact@v4
-        if: needs.plan.outputs.count != '0'
-        continue-on-error: true # no previews built is fine
-        with:
-          pattern: preview-pr-*
-          path: incoming/previews
       - name: Assemble the site
         env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           PREVIEWS: ${{ needs.plan.outputs.previews }}
         run: |
           mkdir -p site
           tar -xf incoming/main/site-main.tar -C site
-          for n in $(echo "$PREVIEWS" | jq -r '.[].number'); do
+          echo "$PREVIEWS" | jq -r '.[] | "\(.number) \(.run_id)"' | while read -r n run; do
             src="incoming/previews/preview-pr-$n"
-            if [ -d "$src" ]; then
+            if gh run download "$run" --repo "$REPO" --name "preview-pr-$n" --dir "$src"; then
               mkdir -p "site/pr-preview/pr-$n"
               cp -R "$src"/. "site/pr-preview/pr-$n/"
               echo "Added preview for pull request $n"
             else
-              echo "No build for pull request $n (its build failed)"
+              echo "Could not download the build for pull request $n. Leaving its preview out."
             fi
           done
           find site -type l -delete
@@ -228,50 +179,55 @@ jobs:
 
   # Tell the pull request where its preview is. Never runs pull request code.
   comment:
-    needs: [plan, build-previews, deploy]
+    needs: [plan, deploy]
+    # Only when a pull request's build just finished. Closed pull requests are
+    # not in the plan, so they get no comment.
     if: >-
       always()
-      && github.event_name == 'pull_request_target'
-      && github.event.action != 'closed'
+      && github.event_name == 'workflow_run'
+      && github.event.workflow_run.event == 'pull_request'
       && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
-      actions: read
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      PR: ${{ github.event.pull_request.number }}
-      PREVIEWS: ${{ needs.plan.outputs.previews }}
+      STATUS: ${{ needs.plan.outputs.status }}
       DEPLOY_RESULT: ${{ needs.deploy.result }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+      BUILD_URL: ${{ github.event.workflow_run.html_url }}
     steps:
       - name: Post or update the preview comment
         run: |
           marker='<!-- pr-preview -->'
-          url="$SITE_URL$SITE_BASE/pr-preview/pr-$PR/"
-          run_url="$GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID"
 
-          allowed=$(echo "$PREVIEWS" | jq --argjson n "$PR" 'any(.[]; .number == $n)')
-          built=$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "any(.artifacts[]; .name == \"preview-pr-$PR\")")
+          # The pull request (normally one) whose build just finished.
+          echo "$STATUS" | jq -r --arg sha "$HEAD_SHA" --arg repo "$HEAD_REPO" \
+            '.[] | select(.sha == $sha and .head_repo == $repo) | "\(.number) \(.allowed) \(.run_id)"' |
+          while read -r pr allowed run; do
+            url="$SITE_URL$SITE_BASE/pr-preview/pr-$pr/"
 
-          if [ "$allowed" != "true" ]; then
-            body="$marker
+            if [ "$allowed" != "true" ]; then
+              body="$marker
           **Thanks for the pull request!** A preview page isn't published automatically for first-time and outside contributors.
 
           Maintainers: look over the changes, then add the \`$PREVIEW_LABEL\` label to publish a preview. The label comes off again if new commits are pushed."
-          elif [ "$built" = "true" ] && [ "$DEPLOY_RESULT" = "success" ]; then
-            body="$marker
+            elif [ "$run" != "null" ] && [ "$DEPLOY_RESULT" = "success" ]; then
+              body="$marker
           **Preview ready:** $url
 
           This is a copy of the site with this pull request's changes, so you can click around before it's merged. It updates when new commits are pushed and is removed when the pull request is merged or closed. It can take a minute to appear."
-          else
-            body="$marker
-          **The preview could not be built.** The site did not build with these changes, so there is nothing to preview yet. [See the build log]($run_url) for the error."
-          fi
+            else
+              body="$marker
+          **The preview could not be built.** The site did not build with these changes, so there is nothing to preview yet. [See the build log]($BUILD_URL) for the error."
+            fi
 
-          existing=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select(.user.login == \"github-actions[bot]\" and (.body | contains(\"$marker\")))][0].id // empty")
-          if [ -n "$existing" ]; then
-            gh api -X PATCH "repos/$REPO/issues/comments/$existing" -f body="$body" >/dev/null
-          else
-            gh api -X POST "repos/$REPO/issues/$PR/comments" -f body="$body" >/dev/null
-          fi
+            existing=$(gh api "repos/$REPO/issues/$pr/comments?per_page=100" --jq "[.[] | select(.user.login == \"github-actions[bot]\" and (.body | contains(\"$marker\")))][0].id // empty")
+            if [ -n "$existing" ]; then
+              gh api -X PATCH "repos/$REPO/issues/comments/$existing" -f body="$body" >/dev/null
+            else
+              gh api -X POST "repos/$REPO/issues/$pr/comments" -f body="$body" >/dev/null
+            fi
+          done
