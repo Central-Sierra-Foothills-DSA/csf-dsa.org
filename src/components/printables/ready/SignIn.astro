@@ -49,9 +49,9 @@ if (widths.length !== t.columns.length) throw new Error('SignIn.astro: one width
     <div class="flex items-center gap-[2cqw]">
       <div class="text-right">
         <p class="font-display font-extrabold text-[2.5cqw] leading-[1.1]">{t.phoneCta}</p>
-        <p class="mt-[0.5cqw] font-bold text-[2cqw] text-red-dark">{displayUrl(site.links.joinChapterForm)}</p>
+        <p class="mt-[0.5cqw] font-bold text-[2cqw] text-red-dark">{displayUrl(site.links.joinPrinted)}</p>
       </div>
-      <QR url={site.links.joinChapterForm} class="w-[13cqw] h-[13cqw]" />
+      <QR url={site.links.joinPrinted} class="w-[13cqw] h-[13cqw]" />
     </div>
   </footer>
 </article>

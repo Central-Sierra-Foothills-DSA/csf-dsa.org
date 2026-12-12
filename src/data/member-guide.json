@@ -64,7 +64,7 @@
 
   "tools": [
     { "name": "Chapter Slack", "body": "Where the work happens between meetings. New members get an invite by email. Didn't get one? Email us.", "siteLink": "slackWorkspace", "label": "Open Slack" },
-    { "name": "Chapter email list", "body": "Meeting notices and action alerts. Fill out the chapter form to get on it.", "siteLink": "joinChapterForm", "label": "Chapter sign-up form" },
+    { "name": "Chapter email list", "body": "Meeting notices and action alerts. Fill out the chapter form to get on it.", "siteLink": "joinPrinted", "label": "Chapter sign-up form" },
     { "name": "Events calendar", "body": "Every branch meeting, social, and action in one list.", "path": "/events/", "label": "See upcoming events" },
     { "name": "DSA National calendar", "body": "Trainings and calls open to members across the country.", "url": "https://www.dsausa.org/calendar/", "label": "National calendar" },
     { "name": "DSA National newsletter", "body": "News and campaigns from the national organization.", "url": "https://www.dsausa.org/get-updates-from-dsa/", "label": "Get national updates" }

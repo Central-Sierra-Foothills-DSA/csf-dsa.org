@@ -49,10 +49,12 @@ One-time setup: repo Settings → Pages → Source: **GitHub Actions**. Do not u
 "Deploy from a branch". That makes GitHub build the repo as a Jekyll site, which fails.
 The repo also needs a label named `preview`.
 
-The site is currently served from a project path
-(`https://central-sierra-foothills-dsa.github.io/csf-dsa.org/`). When the custom domain
-moves to GitHub Pages, set `SITE_URL` to `https://csf-dsa.org` and `SITE_BASE` to an
-empty string at the top of the workflow.
+The site is served at `https://csf-dsa.org/`. That needs repo Settings → Pages →
+Custom domain set to `csf-dsa.org`, and the domain's DNS pointed at GitHub Pages.
+`SITE_URL` and `SITE_BASE` at the top of the workflow match that address. To serve from
+the project path instead (`https://central-sierra-foothills-dsa.github.io/csf-dsa.org/`),
+set `SITE_URL` to `https://central-sierra-foothills-dsa.github.io` and `SITE_BASE` to
+`/csf-dsa.org`.
 
 To build and host the output anywhere else:
 
