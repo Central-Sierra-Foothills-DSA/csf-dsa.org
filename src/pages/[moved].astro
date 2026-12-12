@@ -1,0 +1,48 @@
+---
+// Forwards old links to pages that live on Solidarity Tech.
+//
+// Solidarity Tech used to be served at www.csf-dsa.org, so the sign-up form
+// (/join) and every event page (/auburn-branch and so on) had an address on
+// this domain. Those addresses are in old emails and texts and on printed
+// flyers. This makes one small page for each of them that sends the visitor
+// on to the same page at Solidarity Tech's current address.
+//
+// The list is the join form plus every event link in events.json, so new
+// events are covered without touching this file.
+import '../styles/global.css';
+import site from '../data/site.json';
+import eventData from '../data/events.json';
+
+export function getStaticPaths() {
+  const targets = new Map<string, string>();
+  targets.set('join', site.links.joinChapterForm);
+  for (const e of eventData.events) {
+    if (!e.url) continue;
+    const url = new URL(e.url);
+    // Event pages are one level deep: https://<host>/<name>
+    const name = url.pathname.replace(/^\/|\/$/g, '');
+    if (!name || name.includes('/') || targets.has(name)) continue;
+    targets.set(name, e.url);
+  }
+  return [...targets].map(([moved, target]) => ({ params: { moved }, props: { target } }));
+}
+
+const { target } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`This page has moved — ${site.orgName}`}</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+  </head>
+  <body class="bg-white text-black">
+    <main class="max-w-xl mx-auto px-4 py-16">
+      <h1 class="font-display font-extrabold text-2xl">This page has moved.</h1>
+      <p class="mt-3">If you aren't taken there in a moment, <a href={target} class="font-semibold text-red-dark underline underline-offset-4">go to the new page</a>.</p>
+    </main>
+  </body>
+</html>

@@ -3,6 +3,7 @@ import Arrow from '../components/Arrow.astro';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { href } from '../lib/paths';
+import site from '../data/site.json';
 ---
 <Base title="Page not found">
   <PageHeader eyebrow="404" title="We couldn't find that page." lede="It may have moved. Try one of these instead." />
@@ -14,6 +15,7 @@ import { href } from '../lib/paths';
         <li><a href={href('/branches/')} class="block p-4 rounded-lg bg-mist hover:bg-red-dark hover:text-white transition-colors">Find your branch <Arrow /></a></li>
         <li><a href={href('/new-members/')} class="block p-4 rounded-lg bg-mist hover:bg-red-dark hover:text-white transition-colors">New here? Start here <Arrow /></a></li>
       </ul>
+      <p class="mt-8 text-black-2">Looking for an event sign-up page or a form? Those are on our Solidarity Tech pages: <a href={site.links.fullCalendar} target="_blank" rel="noopener" class="font-semibold text-red-dark underline underline-offset-4 hover:text-black">open the full calendar</a>.</p>
     </div>
   </section>
 </Base>

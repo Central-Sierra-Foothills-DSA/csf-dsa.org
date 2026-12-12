@@ -33,15 +33,20 @@ A static site built with Astro 5 and Tailwind CSS 4. No backend, no database.
 | `/local-government/`     | `src/pages/local-government.astro`     | Official council and board meeting pages    |
 | `/archive/`              | `src/pages/archive.astro`              | Past events, news, finished campaigns       |
 | `/events.ics`            | `src/pages/events.ics.ts`              | Calendar feed people subscribe to (built daily with the site) |
+| `/join`, `/<event-name>` | `src/pages/[moved].astro`              | Forwards old links to the Solidarity Tech sign-up form and event pages (`noindex`) |
 | `/es/…`                  | `src/pages/es/`                        | Spanish versions of Home, New here, About, Branches (+ each branch), Learn, Events. See "Spanish pages" below |
 
-Do not add a page at `/join`. That path belongs to the Solidarity Tech sign-up form.
+The sign-up form, the full calendar, and each event's sign-up page live on Solidarity Tech at
+`solidarity.csf-dsa.org`. They used to be at `www.csf-dsa.org`, so `/join` and every event
+address on this site forward there (`src/pages/[moved].astro`, built from `events.json`).
+Do not put a page of our own at `/join` or at an event's address.
 
 ## Where things live
 
 | You want to change...            | Edit this                                          |
 |----------------------------------|----------------------------------------------------|
 | Org name, tagline, links, social, email, approximate member count (`approxMembers`) | `src/data/site.json` |
+| Sign-up form address | `links.joinChapterForm` in `src/data/site.json` is where buttons on the site go. `links.joinPrinted` is the address printed on flyers, the table sign, the sign-in sheet, and the packet; it forwards to the form. Changing `joinPrinted` means rerunning `npm run printables` and `npm run packet` |
 | Getting-started steps (New here and the home page) | `src/data/getting-started.json` |
 | How soon the chapter replies to sign-ups (optional; shown on New here once set) | `afterSignup.replyTime` in `src/data/getting-started.json` |
 | "Find your fit" quiz options | `src/data/quiz.json` (each points to a working group by exact name) |
@@ -188,7 +193,7 @@ and event types are translated.
 ## Events are generated, don't hand-edit them
 
 `src/data/events.json` is written by `scripts/fetch-events.mjs`, which scrapes the
-chapter's Solidarity Tech calendar at build time (`npm run build` runs it via `prebuild`).
+chapter's Solidarity Tech calendar (`solidarity.csf-dsa.org`) at build time (`npm run build` runs it via `prebuild`).
 The file is committed so builds work offline and as a fallback if the scrape fails.
 Events are managed in Solidarity Tech, not here. If the scrape breaks, fix the script.
 

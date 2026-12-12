@@ -12,8 +12,9 @@
   "approxMembers": 200,
   "contactEmail": "foothillsdsa@gmail.com",
   "links": {
-    "joinChapterForm": "https://www.csf-dsa.org/join",
-    "fullCalendar": "https://www.csf-dsa.org/#section_13671",
+    "joinChapterForm": "https://solidarity.csf-dsa.org/join",
+    "joinPrinted": "https://www.csf-dsa.org/join",
+    "fullCalendar": "https://solidarity.csf-dsa.org/#section_13671",
     "joinDsaNational": "https://act.dsausa.org/donate/membership/",
     "dsaNational": "https://www.dsausa.org/",
     "californiaDsa": "https://www.californiadsa.org/",

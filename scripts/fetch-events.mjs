@@ -20,7 +20,17 @@ import path from 'node:path';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = path.resolve(__dirname, '../src/data/events.json');
-const SOURCE_URL = process.env.EVENTS_SOURCE_URL ?? 'https://www.csf-dsa.org/';
+const SOURCE_URL = process.env.EVENTS_SOURCE_URL ?? 'https://solidarity.csf-dsa.org/';
+
+// Solidarity Tech used to be served at www.csf-dsa.org and can still write
+// event links with that address. That address now belongs to this site, so
+// point those links at the host the calendar is fetched from.
+const EVENT_ORIGIN = new URL(SOURCE_URL).origin;
+const OLD_ORIGINS = /^https?:\/\/(www\.)?csf-dsa\.org(?=\/|$)/;
+
+function eventUrl(url) {
+  return url ? url.replace(OLD_ORIGINS, EVENT_ORIGIN) : null;
+}
 
 function decodeHtmlEntities(str) {
   return str
@@ -40,7 +50,7 @@ function normalize(raw) {
       // Text fields can carry a second layer of HTML entities from Solidarity
       // Tech's rich-text editor (e.g. "Coffee &amp; Tea"), so decode them again.
       title: decodeHtmlEntities(e.title ?? '').trim(),
-      url: e.url ?? null,
+      url: eventUrl(e.url),
       description: decodeHtmlEntities(e.description ?? '').trim(),
       start: e.start_time_iso,
       end: e.end_time_iso ?? null,
@@ -92,7 +102,9 @@ async function main() {
   const fresh = normalize(raw);
   const freshIds = new Set(fresh.map((e) => e.id));
   const now = Date.now();
-  const kept = (previous?.events ?? []).filter((e) => !freshIds.has(e.id) && new Date(e.end ?? e.start).getTime() < now);
+  const kept = (previous?.events ?? [])
+    .filter((e) => !freshIds.has(e.id) && new Date(e.end ?? e.start).getTime() < now)
+    .map((e) => ({ ...e, url: eventUrl(e.url) }));
   const events = [...fresh, ...kept].sort((a, b) => new Date(a.start) - new Date(b.start));
 
   const payload = {
